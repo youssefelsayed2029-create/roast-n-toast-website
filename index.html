@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roast N' Toast | Specialty Coffee & Social Club — Ismailia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              950: '#0B0907',
+              900: '#120E0B',
+              800: '#1A1410',
+              700: '#261E18',
+            },
+            gold: {
+              300: '#E5C39C',
+              400: '#D4A373',
+              500: '#B88452',
+            },
+            cream: {
+              100: '#F5EFE6',
+              200: '#D8CFC4',
+              400: '#9A8F83',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Cairo"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B0907;
+      color: #F5EFE6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0907; }
+    ::-webkit-scrollbar-thumb { background: #261E18; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4A373; }
+    .glass-panel {
+      background: rgba(18, 14, 11, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 163, 115, 0.14);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F5EFE6 0%, #D4A373 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-400 selection:text-espresso-950">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 inset-x-0 z-40 glass-panel transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full border border-gold-400/50 flex items-center justify-center bg-espresso-800 text-gold-400 font-serif font-bold text-lg group-hover:bg-gold-400 group-hover:text-espresso-950 transition">
+          R&T
+        </div>
+        <div>
+          <span class="block font-serif text-xl sm:text-2xl font-semibold tracking-wide text-cream-100 leading-none">
+            ROAST N' TOAST
+          </span>
+          <span class="block text-[11px] tracking-[0.22em] text-gold-400 uppercase mt-1">
+            Specialty Coffee · <span class="font-arabic">روست آند توست</span>
+          </span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm text-cream-200">
+        <a href="#story" class="hover:text-gold-400 transition">Our Story</a>
+        <a href="#menu" class="hover:text-gold-400 transition">Full Menu</a>
+        <a href="#experience" class="hover:text-gold-400 transition">The Space</a>
+        <a href="#visit" class="hover:text-gold-400 transition">Visit Ismailia</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openReserveModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold-400/40 text-gold-300 text-xs uppercase tracking-wider hover:bg-gold-400 hover:text-espresso-950 transition font-medium">
+          Book a Table
+        </button>
+        <button onclick="toggleCart()" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-400 text-espresso-950 text-xs uppercase tracking-wider font-semibold hover:bg-gold-300 transition shadow-lg shadow-gold-400/10">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span>Order</span>
+          <span id="cart-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-espresso-950 text-gold-400 text-[11px] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=2000&q=80" alt="Roast N' Toast Specialty Coffee" class="w-full h-full object-cover object-center opacity-35 scale-105" />
+      <div class="absolute inset-0 bg-gradient-to-t from-espresso-950 via-espresso-950/75 to-espresso-950/50"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-espresso-950 via-espresso-950/60 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-espresso-800/90 border border-gold-400/30 text-xs text-gold-300 mb-6">
+          <span class="text-gold-400">★ 4.8</span>
+          <span class="text-cream-400">(788 Google Reviews)</span>
+          <span class="text-gold-400/50">•</span>
+          <span>Ismailia's First Specialty Coffee House</span>
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.08] tracking-tight text-cream-100">
+          A Daily Brew of <span class="italic gold-gradient-text">Inspiration</span> & Warmth.
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-cream-200/90 leading-relaxed max-w-2xl font-light">
+          Welcome to <strong class="text-cream-100 font-medium">Roast N' Toast (<span class="font-arabic">روست آند توست</span>)</strong> — a specialty coffee shop & social club in the heart of El Sheikh Zayed, Ismailia. From precision V60 pour-overs to artisan brunch & tiramisu, every cup is crafted to bring people together.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#menu" class="px-7 py-3.5 rounded-full bg-gold-400 text-espresso-950 font-semibold text-sm tracking-wide hover:bg-gold-300 transition shadow-xl shadow-gold-400/15">
+            Explore Full Menu
+          </a>
+          <button onclick="openReserveModal()" class="px-7 py-3.5 rounded-full bg-espresso-800/80 border border-gold-400/40 text-cream-100 font-medium text-sm tracking-wide hover:border-gold-400 hover:text-gold-300 transition">
+            Reserve a Quiet Table
+          </button>
+        </div>
+
+        <div class="mt-14 pt-8 border-t border-gold-400/15 grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-xl">
+          <div>
+            <span class="block text-xs uppercase tracking-widest text-cream-400">Open Daily</span>
+            <span class="block font-serif text-xl text-cream-100 mt-1">7:00 AM – 3:00 AM</span>
+          </div>
+          <div>
+            <span class="block text-xs uppercase tracking-widest text-cream-400">Location</span>
+            <span class="block font-serif text-xl text-cream-100 mt-1">El Sheikh Zayed, Ismailia</span>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <span class="block text-xs uppercase tracking-widest text-cream-400">Community</span>
+            <span class="block font-serif text-xl text-cream-100 mt-1">27K+ Coffee Lovers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Our Story Section -->
+  <section id="story" class="py-24 bg-espresso-900 border-y border-gold-400/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 relative">
+        <div class="aspect-[4/5] rounded-2xl overflow-hidden border border-gold-400/20 shadow-2xl">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" alt="Pouring Specialty Coffee at Roast N Toast" class="w-full h-full object-cover" />
+        </div>
+        <div class="absolute -bottom-6 -right-4 sm:right-6 bg-espresso-800 border border-gold-400/30 p-5 rounded-xl shadow-xl max-w-xs">
+          <p class="font-arabic text-lg text-gold-400 font-bold mb-1">روست آند توست</p>
+          <p class="text-xs text-cream-200 leading-relaxed">
+            "Not just a coffee house — a home where you're not just a customer, but part of our ever-growing family."
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 lg:pl-6">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Our Story & Philosophy</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-cream-100 mt-3 leading-tight">
+          Born Out of Friendship & Passion for Specialty Coffee.
+        </h2>
+        <p class="mt-6 text-cream-200/90 leading-relaxed text-base">
+          We are <strong class="text-cream-100">Roast N' Toast Café</strong> — a family born out of friendship and a shared dream among passionate friends: not just to open a coffee house, but to create a sanctuary in Ismailia.
+        </p>
+        <p class="mt-4 text-cream-200/80 leading-relaxed text-base">
+          As the first specialty coffee shop in Ismailia, we select the finest beans, roasted with care to deliver rich, velvety espresso, crisp cold brews, ceremonial matcha, and freshly toasted artisanal brunch plates. Whether you're unwinding after classes, working late until 3 AM, or catching up with friends, you belong here.
+        </p>
+
+        <div class="mt-8 grid sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-espresso-800/70 border border-gold-400/15">
+            <h3 class="font-serif text-xl text-gold-300">Carefully Roasted</h3>
+            <p class="text-xs text-cream-400 mt-1">Single-origin V60 & balanced signature espresso blends.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-espresso-800/70 border border-gold-400/15">
+            <h3 class="font-serif text-xl text-gold-300">Artisan Toast & Brunch</h3>
+            <p class="text-xs text-cream-400 mt-1">Smoked salmon bagels, smashed croissants & sourdough.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-espresso-800/70 border border-gold-400/15">
+            <h3 class="font-serif text-xl text-gold-300">Late-Night Haven</h3>
+            <p class="text-xs text-cream-400 mt-1">Calm lighting & cozy corners open daily till 3:00 AM.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Interactive Menu -->
+  <section id="menu" class="py-24 bg-espresso-950">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Curated Menu · EGP</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-cream-100 mt-2">
+            Your Favorites, All Here
+          </h2>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <input id="menu-search" type="text" oninput="filterMenu()" placeholder="Search latte, matcha, tiramisu..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-espresso-800 border border-gold-400/25 text-sm text-cream-100 placeholder-cream-400 focus:outline-none focus:border-gold-400" />
+          <svg class="w-4 h-4 text-cream-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="category-tabs" class="flex flex-wrap gap-2.5 mb-10">
+        <button onclick="setCategory('all')" class="cat-btn active px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold bg-gold-400 text-espresso-950 transition">All Items</button>
+        <button onclick="setCategory('espresso')" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-espresso-800 text-cream-200 border border-gold-400/20 hover:border-gold-400 transition">Espresso & Brews</button>
+        <button onclick="setCategory('signature')" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-espresso-800 text-cream-200 border border-gold-400/20 hover:border-gold-400 transition">Hot & Iced Lattes</button>
+        <button onclick="setCategory('matcha')" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-espresso-800 text-cream-200 border border-gold-400/20 hover:border-gold-400 transition">Matcha, Tea & Soda</button>
+        <button onclick="setCategory('frappe')" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-espresso-800 text-cream-200 border border-gold-400/20 hover:border-gold-400 transition">Frappe & Smoothies</button>
+        <button onclick="setCategory('brunch')" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-espresso-800 text-cream-200 border border-gold-400/20 hover:border-gold-400 transition">Breakfast & Brunch</button>
+        <button onclick="setCategory('dessert')" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-espresso-800 text-cream-200 border border-gold-400/20 hover:border-gold-400 transition">Desserts</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Extras Bar -->
+      <div class="mt-12 p-6 rounded-2xl bg-espresso-900 border border-gold-400/20">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div>
+            <h3 class="font-serif text-2xl text-cream-100">Customize Your Cup (Extras)</h3>
+            <p class="text-xs text-cream-400">Tap any add-on to include it directly in your order bag.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5" id="extras-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atmosphere & Gallery Section -->
+  <section id="experience" class="py-24 bg-espresso-900 border-t border-gold-400/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">The Atmosphere</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-cream-100 mt-2">
+          Slow Mornings & Cozy Late Nights
+        </h2>
+        <p class="text-cream-200/80 text-sm mt-3">
+          Warm wood accents, moody lighting, and freshly baked pastries waiting behind our glass counter in El Sheikh Zayed.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] border border-gold-400/15">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Latte Art" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/90 via-transparent to-transparent flex items-end p-6">
+            <div>
+              <span class="text-xs text-gold-400 uppercase tracking-wider">Signature Bar</span>
+              <h3 class="font-serif text-2xl text-cream-100">Velvety Micro-Foam & V60</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] border border-gold-400/15">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80" alt="Desserts & Pastries" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/90 via-transparent to-transparent flex items-end p-6">
+            <div>
+              <span class="text-xs text-gold-400 uppercase tracking-wider">Pastry Display</span>
+              <h3 class="font-serif text-2xl text-cream-100">Tiramisu, Honey Cake & Cookies</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] border border-gold-400/15">
+          <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=80" alt="Brunch Toast" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/90 via-transparent to-transparent flex items-end p-6">
+            <div>
+              <span class="text-xs text-gold-400 uppercase tracking-wider">All-Day Toast</span>
+              <h3 class="font-serif text-2xl text-cream-100">Salmon Bagels & Smashed Croissants</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit & Contact Section -->
+  <footer id="visit" class="py-20 bg-espresso-950 border-t border-gold-400/15">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full border border-gold-400/50 flex items-center justify-center bg-espresso-800 text-gold-400 font-serif font-bold text-lg">R&T</div>
+          <div>
+            <span class="block font-serif text-2xl font-semibold text-cream-100">ROAST N' TOAST</span>
+            <span class="block text-xs text-gold-400 font-arabic">روست آند توست — قهوة مختصة</span>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-cream-400 max-w-md leading-relaxed">
+          Specialty Coffee Social Club in El Sheikh Zayed, Ismailia. Rated 4.8★ by 788+ guests on Google.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="https://wa.me/201503001914" target="_blank" class="px-4 py-2 rounded-full bg-gold-400 text-espresso-950 text-xs font-semibold uppercase tracking-wider hover:bg-gold-300 transition">
+            WhatsApp: 0150 300 1914
+          </a>
+          <a href="https://www.instagram.com/roastntoast.eg/" target="_blank" class="px-4 py-2 rounded-full bg-espresso-800 border border-gold-400/30 text-cream-100 text-xs uppercase tracking-wider hover:border-gold-400 transition">
+            @roastntoast.eg
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-xl text-cream-100 mb-3">Location</h4>
+        <p class="text-sm text-cream-400 leading-relaxed">
+          Roman Square, Ring Road<br />
+          El Sheikh Zayed, Ismailia 3<br />
+          Ismailia Governorate 8367001<br />
+          <span class="text-gold-400/80 text-xs mt-1 inline-block">Plus Code: J7CP+579</span>
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-xl text-cream-100 mb-3">Opening Hours</h4>
+        <p class="text-sm text-cream-400 leading-relaxed">
+          Monday – Sunday<br />
+          <span class="text-cream-100 font-medium">7:00 AM – 3:00 AM</span><br />
+          <span class="text-xs text-gold-400 mt-2 inline-block">Average spend: EGP 200–400</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 mt-14 pt-6 border-t border-gold-400/10 flex flex-col sm:flex-row justify-between items-center text-xs text-cream-400 gap-3">
+      <p>© 2026 Roast N' Toast Specialty Coffee Ismailia. All rights reserved.</p>
+      <p>Crafted with passion for specialty coffee lovers.</p>
+    </div>
+  </footer>
+
+  <!-- Order Drawer (Slide-over Cart) -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-espresso-900 border-l border-gold-400/20 flex flex-col justify-between p-6 shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-gold-400/15">
+          <div>
+            <h3 class="font-serif text-2xl text-cream-100">Your Order Bag</h3>
+            <p class="text-xs text-cream-400">Send directly to Roast N' Toast WhatsApp</p>
+          </div>
+          <button onclick="toggleCart()" class="p-2 rounded-full bg-espresso-800 text-cream-200 hover:text-gold-400">✕</button>
+        </div>
+
+        <div id="cart-items" class="mt-5 space-y-3 max-h-[55vh] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="pt-4 border-t border-gold-400/15">
+        <div class="flex items-center justify-between text-base mb-4">
+          <span class="text-cream-200">Total Amount</span>
+          <span id="cart-total" class="font-serif text-2xl font-bold text-gold-400">0 EGP</span>
+        </div>
+        <input id="order-notes" type="text" placeholder="Table number or pickup note (optional)..." class="w-full mb-3 px-3.5 py-2.5 rounded-xl bg-espresso-800 border border-gold-400/20 text-xs text-cream-100 placeholder-cream-400 focus:outline-none focus:border-gold-400" />
+        <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 rounded-full bg-gold-400 text-espresso-950 font-semibold text-sm tracking-wide hover:bg-gold-300 transition flex items-center justify-center gap-2">
+          <span>Order via WhatsApp (0150 300 1914)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Reservation Modal -->
+  <div id="reserve-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeReserveModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md bg-espresso-900 border border-gold-400/30 rounded-2xl p-6 sm:p-8 shadow-2xl">
+      <button onclick="closeReserveModal()" class="absolute top-5 right-5 text-cream-400 hover:text-gold-400">✕</button>
+      <span class="text-xs uppercase tracking-widest text-gold-400">El Sheikh Zayed Branch</span>
+      <h3 class="font-serif text-3xl text-cream-100 mt-1">Reserve a Table</h3>
+      <p class="text-xs text-cream-400 mt-1">Open daily from 7:00 AM until 3:00 AM.</p>
+
+      <form onsubmit="submitReservation(event)" class="mt-6 space-y-4">
+        <div>
+          <label class="block text-xs text-cream-200 mb-1">Your Name</label>
+          <input id="res-name" required type="text" placeholder="e.g. Youssef" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso-800 border border-gold-400/20 text-sm text-cream-100 focus:outline-none focus:border-gold-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-cream-200 mb-1">Guests</label>
+            <select id="res-guests" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso-800 border border-gold-400/20 text-sm text-cream-100 focus:outline-none focus:border-gold-400">
+              <option>2 Guests</option>
+              <option>3–4 Guests</option>
+              <option>5–6 Guests</option>
+              <option>Solo Study / Work</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-cream-200 mb-1">Preferred Time</label>
+            <input id="res-time" required type="time" value="21:00" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso-800 border border-gold-400/20 text-sm text-cream-100 focus:outline-none focus:border-gold-400" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-cream-200 mb-1">Seating Area</label>
+          <select id="res-area" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso-800 border border-gold-400/20 text-sm text-cream-100 focus:outline-none focus:border-gold-400">
+            <option>Indoor Quiet Lounge</option>
+            <option>Upstairs Mezzanine</option>
+            <option>Outdoor Garden Terrace</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-gold-400 text-espresso-950 font-semibold text-sm hover:bg-gold-300 transition mt-2">
+          Confirm via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const menuItems = [
+      // Espresso & Brews
+      { id: 1, name: "V60 Specialty Pour-Over", cat: "espresso", price: 160, tag: "Single Origin", desc: "Hand-brewed precision filter coffee highlighting floral & fruity tasting notes.", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80" },
+      { id: 2, name: "Flat White", cat: "espresso", price: 105, tag: "Barista Pick", desc: "Double ristretto layered with silky, velvety micro-foamed milk.", img: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=700&q=80" },
+      { id: 3, name: "Cortado", cat: "espresso", price: 99, tag: "Balanced", desc: "Equal parts rich espresso and warm steamed milk to cut the acidity.", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80" },
+      { id: 4, name: "Affogato", cat: "espresso", price: 95, tag: "Classic", desc: "Hot shot of house espresso poured over creamy vanilla gelato.", img: "https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=700&q=80" },
+      { id: 5, name: "Espresso / Macchiato", cat: "espresso", price: 75, tag: "Pure Roast", desc: "Full-bodied specialty espresso shot with rich golden crema.", img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80" },
+      { id: 6, name: "Double Turkish Coffee", cat: "espresso", price: 75, tag: "Traditional", desc: "Finely ground dark roast brewed slowly with rich foam.", img: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=700&q=80" },
+
+      // Hot & Iced Lattes
+      { id: 7, name: "Pistachio Latte (Hot / Iced)", cat: "signature", price: 160, tag: "Bestseller", desc: "Roasted pistachio cream blended with espresso and chilled or steamed milk.", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80" },
+      { id: 8, name: "Ice Shaken Caramel Latte", cat: "signature", price: 150, tag: "Signature", desc: "Shaken espresso over ice with house caramel drizzle and velvety foam.", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80" },
+      { id: 9, name: "Ice Signature Spanish Latte", cat: "signature", price: 140, tag: "Most Ordered", desc: "Sweetened condensed milk swirled with double espresso over crystal ice.", img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80" },
+      { id: 10, name: "Banana Bread Latte", cat: "signature", price: 140, tag: "Cozy Warm", desc: "Spiced caramelized banana notes infused into a creamy espresso latte.", img: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80" },
+      { id: 11, name: "Salted Caramel Latte", cat: "signature", price: 135, tag: "Sweet & Salty", desc: "Buttery salted caramel balanced against bold specialty espresso.", img: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=700&q=80" },
+      { id: 12, name: "White / Dark Mocha", cat: "signature", price: 135, tag: "Rich Cocoa", desc: "Belgian chocolate ganache melted into espresso and steamed milk.", img: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80" },
+
+      // Matcha, Tea & Soda
+      { id: 13, name: "Ice Strawberry Matcha Latte", cat: "matcha", price: 135, tag: "Fan Favorite", desc: "Ceremonial grade Japanese matcha layered over sweet strawberry purée.", img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=700&q=80" },
+      { id: 14, name: "Keto Matcha (Sugar Free)", cat: "matcha", price: 130, tag: "Zero Sugar", desc: "Pure whisked ceremonial matcha crafted with sugar-free natural sweetness.", img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80" },
+      { id: 15, name: "Ice Tea Lavender Lemon", cat: "matcha", price: 85, tag: "Refreshing", desc: "Chilled black tea infused with aromatic lavender blossoms and fresh lemon.", img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80" },
+      { id: 16, name: "Italian Soda Blue Passion", cat: "matcha", price: 95, tag: "Sparkling", desc: "Effervescent sparkling soda with tropical passion fruit and blue curaçao.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80" },
+
+      // Frappe & Smoothies
+      { id: 17, name: "Pistachio Milkshake", cat: "frappe", price: 165, tag: "Creamy", desc: "Thick, indulgent pistachio gelato shake topped with crushed nuts.", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80" },
+      { id: 18, name: "Frappe Crème Brûlée", cat: "frappe", price: 160, tag: "Signature", desc: "Blended iced coffee with caramelized vanilla custard flavor.", img: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=700&q=80" },
+      { id: 19, name: "Nutella Chocolate Chips Shake", cat: "frappe", price: 160, tag: "Indulgent", desc: "Rich hazelnut chocolate blended with crunchy dark chocolate chips.", img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80" },
+      { id: 20, name: "Tropical Mandarin & Mango", cat: "frappe", price: 120, tag: "Real Fruit", desc: "Chilled smoothie bursting with sweet Egyptian mango and tangy mandarin.", img: "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=700&q=80" },
+
+      // Breakfast & Brunch
+      { id: 21, name: "Smoked Salmon Bagel", cat: "brunch", price: 295, tag: "Chef's Toast", desc: "Toasted sesame bagel with cream cheese, cured salmon, capers & arugula.", img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80" },
+      { id: 22, name: "Turkey Scramble Panuozzo", cat: "brunch", price: 210, tag: "Warm Bread", desc: "Wood-fired Italian panuozzo stuffed with fluffy scrambled eggs & smoked turkey.", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80" },
+      { id: 23, name: "Sourdough Chicken Pesto", cat: "brunch", price: 195, tag: "Artisan", desc: "Crisp sourdough toast layered with grilled chicken, basil pesto & melted cheese.", img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=700&q=80" },
+      { id: 24, name: "Smokey Smashed Croissant", cat: "brunch", price: 190, tag: "Crispy", desc: "Flaky butter croissant pressed golden with smoked turkey lobes & savory sauce.", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80" },
+      { id: 25, name: "French Toast Caramel Bliss", cat: "brunch", price: 160, tag: "Sweet Brunch", desc: "Thick brioche soaked in vanilla custard, seared golden with warm caramel.", img: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=700&q=80" },
+
+      // Desserts
+      { id: 26, name: "Classic Espresso Tiramisu", cat: "dessert", price: 150, tag: "Top Rated", desc: "Savoiardi biscuits soaked in Roast N' Toast espresso with mascarpone cream.", img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=80" },
+      { id: 27, name: "Cookies Cake Kinder", cat: "dessert", price: 130, tag: "Warm & Gooey", desc: "Soft-baked chocolate chip cookie skillet loaded with melted Kinder chocolate.", img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80" },
+      { id: 28, name: "Signature Honey Cake", cat: "dessert", price: 120, tag: "House Special", desc: "Delicate spiced honey layers paired with lightly sweetened sour cream frosting.", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" },
+      { id: 29, name: "Danish Crème Brûlée", cat: "dessert", price: 100, tag: "Flaky Pastry", desc: "Buttery laminated pastry filled with vanilla bean custard and caramelized sugar.", img: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=80" }
+    ];
+
+    const extrasList = [
+      { id: 101, name: "Alternative Milk (Almond / Coconut)", price: 35 },
+      { id: 102, name: "Extra Pistachio Sauce", price: 45 },
+      { id: 103, name: "Extra Syrup (Vanilla / Caramel / Hazelnut)", price: 30 },
+      { id: 104, name: "Extra Sauce (Salted Caramel / Berry)", price: 30 },
+      { id: 105, name: "Premium Add-on (Toffee / Irish)", price: 35 }
+    ];
+
+    let currentCategory = 'all';
+    let cart = [];
+
+    function renderMenu() {
+      const search = document.getElementById('menu-search').value.toLowerCase();
+      const grid = document.getElementById('menu-grid');
+      const filtered = menuItems.filter(item => {
+        const matchCat = currentCategory === 'all' || item.cat === currentCategory;
+        const matchSearch = item.name.toLowerCase().includes(search) || item.desc.toLowerCase().includes(search);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="group rounded-2xl bg-espresso-900 border border-gold-400/15 overflow-hidden hover:border-gold-400/45 transition flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 overflow-hidden">
+              <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso-950/85 border border-gold-400/30 text-[10px] uppercase tracking-wider text-gold-300">
+                ${item.tag}
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-serif text-xl font-semibold text-cream-100 leading-snug">${item.name}</h3>
+                <span class="font-serif text-lg font-bold text-gold-400 whitespace-nowrap">${item.price} EGP</span>
+              </div>
+              <p class="mt-2 text-xs text-cream-400 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button onclick="addToCart(${item.id}, '${item.name.replace(/'/g, "\\'")}', ${item.price})" class="w-full py-2.5 rounded-xl bg-espresso-800 border border-gold-400/25 text-xs uppercase tracking-wider font-semibold text-cream-100 hover:bg-gold-400 hover:text-espresso-950 transition">
+              + Add to Order
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderExtras() {
+      const container = document.getElementById('extras-container');
+      container.innerHTML = extrasList.map(ex => `
+        <button onclick="addToCart(${ex.id}, '${ex.name}', ${ex.price})" class="px-3.5 py-2 rounded-full bg-espresso-800 border border-gold-400/20 text-xs text-cream-200 hover:border-gold-400 hover:text-gold-300 transition">
+          + ${ex.name} <span class="text-gold-400 font-semibold ml-1">${ex.price} EGP</span>
+        </button>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.remove('bg-gold-400', 'text-espresso-950', 'font-semibold');
+        btn.classList.add('bg-espresso-800', 'text-cream-200');
+      });
+      event.target.classList.remove('bg-espresso-800', 'text-cream-200');
+      event.target.classList.add('bg-gold-400', 'text-espresso-950', 'font-semibold');
+      renderMenu();
+    }
+
+    function filterMenu() { renderMenu(); }
+
+    function addToCart(id, name, price) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const itemsContainer = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = `${totalPrice} EGP`;
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `<p class="text-sm text-cream-400 text-center py-10">Your bag is empty. Add your favorite brew or toast from the menu!</p>`;
+        return;
+      }
+
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-espresso-800 border border-gold-400/15">
+          <div>
+            <h4 class="text-sm font-medium text-cream-100">${item.name}</h4>
+            <span class="text-xs text-gold-400">${item.price * item.qty} EGP</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-full bg-espresso-900 text-cream-200 hover:text-gold-400">−</button>
+            <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-full bg-espresso-900 text-cream-200 hover:text-gold-400">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) {
+        alert("Please add at least one item to your order first.");
+        return;
+      }
+      const notes = document.getElementById('order-notes').value;
+      const lines = cart.map(i => `• ${i.qty}x ${i.name} (${i.price * i.qty} EGP)`).join('\n');
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const message = `Hello Roast N' Toast! ☕\nI'd like to place an order:\n\n${lines}\n\nTotal: ${total} EGP${notes ? `\nNote: ${notes}` : ''}`;
+      window.open(`https://wa.me/201503001914?text=${encodeURIComponent(message)}`, '_blank');
+    }
+
+    function openReserveModal() {
+      const modal = document.getElementById('reserve-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReserveModal() {
+      const modal = document.getElementById('reserve-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitReservation(e) {
+      e.preventDefault();
+      const name = document.getElementById('res-name').value;
+      const guests = document.getElementById('res-guests').value;
+      const time = document.getElementById('res-time').value;
+      const area = document.getElementById('res-area').value;
+      const msg = `Hello Roast N' Toast! ✨\nI'd like to reserve a table:\n• Name: ${name}\n• Guests: ${guests}\n• Time: ${time}\n• Seating: ${area}`;
+      window.open(`https://wa.me/201503001914?text=${encodeURIComponent(msg)}`, '_blank');
+      closeReserveModal();
+    }
+
+    renderMenu();
+    renderExtras();
+    updateCartUI();
+  </script>
+</body>
+</html>
